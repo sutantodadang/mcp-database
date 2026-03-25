@@ -1,0 +1,58 @@
+{
+  "name": "mcp-database",
+  "version": "1.1.1",
+  "description": "Universal MCP server for PostgreSQL, MySQL, SQLite, MongoDB, Redis, and MSSQL",
+  "module": "src/index.ts",
+  "type": "module",
+  "license": "Apache-2.0",
+  "keywords": [
+    "mcp",
+    "database",
+    "postgresql",
+    "mysql",
+    "sqlite",
+    "mongodb",
+    "redis",
+    "mssql"
+  ],
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "src",
+    "config.example.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target node --format esm --splitting --packages external && sed -i '' '1s|#!/usr/bin/env bun|#!/usr/bin/env node|' dist/index.js && chmod +x dist/index.js",
+    "prepublishOnly": "bun run build",
+    "start": "bun run src/index.ts",
+    "start:sse": "bun run src/index.ts --sse",
+    "dev": "bun --watch run src/index.ts"
+  },
+  "bin": {
+    "mcp-database": "dist/index.js"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/bun": "latest",
+    "@types/pg": "^8.20.0",
+    "@types/tedious": "^18.0.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "better-sqlite3": "^12.8.0",
+    "ioredis": "^5.10.1",
+    "mongodb": "^7.1.1",
+    "mysql2": "^3.20.0",
+    "pg": "^8.20.0",
+    "tedious": "^19.2.1",
+    "zod": "^4.3.6"
+  }
+}

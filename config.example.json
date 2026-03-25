@@ -1,0 +1,41 @@
+{
+  "connections": [
+    {
+      "name": "my-postgres",
+      "type": "postgresql",
+      "url": "postgresql://user:password@localhost:5432/mydb",
+      "readonly": true
+    },
+    {
+      "name": "my-mysql",
+      "type": "mysql",
+      "url": "mysql://user:password@localhost:3306/mydb",
+      "readonly": false
+    },
+    {
+      "name": "my-sqlite",
+      "type": "sqlite",
+      "url": "./data.db",
+      "readonly": false
+    },
+    {
+      "name": "my-mongo",
+      "type": "mongodb",
+      "url": "mongodb://localhost:27017/mydb",
+      "readonly": true
+    },
+    {
+      "name": "my-redis",
+      "type": "redis",
+      "url": "redis://localhost:6379",
+      "readonly": true
+    },
+    {
+      "name": "my-mssql",
+      "type": "mssql",
+      "url": "mssql://user:password@localhost:1433/mydb",
+      "readonly": false
+    }
+  ],
+  "defaultConnection": "my-postgres"
+}
